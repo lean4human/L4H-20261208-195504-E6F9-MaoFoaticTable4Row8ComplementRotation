@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$ and permutation $\\pi\\in S_n$",
+      "id": "positive-permutation-domain",
+      "lean_fragment": "∀ (n : ℕ) (p u : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F$ is the Foata bijection that writes each cycle with its maximum first, orders cycles by increasing maxima, and erases parentheses.",
+      "id": "foata-word-complement-and-rotation",
+      "lean_fragment": "MaoRow8.foataWord u = (MaoRow8.foataWord p).map Fin.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(\\pi)=-\\operatorname{fix}_n(\\pi)-[\\operatorname{cyc}(\\pi)=1].",
+      "id": "specified-signed-potential",
+      "lean_fragment": "-MaoRow8.fix p (Fin.last n) - MaoRow8.oneCycle p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the pointwise identity\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_n(\\pi)\n=f(\\pi)-f(\\tau(\\pi))\n$$\nhold for every such $n$ and $\\pi$?",
+      "id": "pointwise-telescoping",
+      "lean_fragment": "MaoRow8.fix p 0 - MaoRow8.fix p (Fin.last n) =\n        MaoRow8.potential p - MaoRow8.potential (MaoRow8.rotate u)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2fcb700cefaa5578806d4f7b723e142bdad7b77",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the positive-degree pointwise conjecture in Table 4 row 8. The independently verified TrureTuring proof uses the last-fixed and one-cycle indicators under the stated action.",
+      "credit": "Peter Mao proposed the formula in Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, Table 4, row 8, p. 36. The TrureTuring team proved it in MaoFoaticTableFour.table4_row8 at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "The specified potential represents the difference of the endpoint fixed-point indicators as a pointwise telescoping difference and yields mean zero on each complement–rotation orbit.",
+      "statement": "For each positive integer $n$ and permutation $\\pi\\in S_n$, let $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$ and let $\\operatorname{cyc}(\\pi)$ count all cycles, including singleton cycles. Define\n$$\n\\tau=Q^2\\circ F^{-1}\\circ C\\circ F,\\qquad\nf(\\pi)=-\\operatorname{fix}_n(\\pi)-[\\operatorname{cyc}(\\pi)=1].\n$$\nDoes the pointwise identity\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_n(\\pi)\n=f(\\pi)-f(\\tau(\\pi))\n$$\nhold for every such $n$ and $\\pi$?",
+      "title": "Mao’s Foatic telescoping conjecture for complement–rotation (Table 4, row 8)"
+    },
+    "zh": {
+      "contribution": "形式化覆盖表 4 第 8 行在任意正整数阶的逐点命题。独立编译核对的 TrureTuring 证明使用该作用下的末位固定点指示函数和单环指示函数。",
+      "credit": "Peter Mao 于《Foatic Homomesy》arXiv:2610.40882v1（2026）第 7 节第 36 页表 4 第 8 行提出公式。TrureTuring 团队在固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 MaoFoaticTableFour.table4_row8 给出完整证明。",
+      "motivation": "指定函数将首末位置的固定点指示函数之差写成逐点伸缩差，沿补置后旋转作用的每条轨道求和可得平均值为零。",
+      "statement": "对任意正整数 $n$ 和排列 $\\pi\\in S_n$，令 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，以 $\\operatorname{cyc}(\\pi)$ 表示环的总数，单点环也计入。定义\n$$\n\\tau=Q^2\\circ F^{-1}\\circ C\\circ F,\\qquad\nf(\\pi)=-\\operatorname{fix}_n(\\pi)-[\\operatorname{cyc}(\\pi)=1].\n$$\n下列逐点恒等式是否对所有这样的 $n$ 和 $\\pi$ 成立？\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_n(\\pi)\n=f(\\pi)-f(\\tau(\\pi)).\n$$",
+      "title": "Mao 的补置后旋转 Foatic 伸缩恒等式猜想（表 4 第 8 行）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195504-E6F9-MaoFoaticTable4Row8ComplementRotation",
+  "review_scope": {
+    "boundary_cases": "Size one is included. The unique singleton is counted, both endpoint indicators equal one, and rotation and complement fix its word.",
+    "correspondence": {
+      "conclusion": "The first-fixed indicator minus the last-fixed indicator equals the difference of the specified signed potential at the input and at its complement–rotation image.",
+      "correspondence": "Fin (n+1) represents positive paper size N=n+1. Sorted starting maxima and their cycle words implement F. Mapping Fin.rev implements C. Fin.revPerm on each side of the recovered permutation implements Q². Quotient cardinality counts every cycle.",
+      "definitions": "Definitions 2.4 and 2.7–2.11 define canonical cycle decomposition with singletons, statistics, indicators, the Foata bijection and the ordered Foatic maps.",
+      "hypotheses": "Choose any positive size and a permutation on that many labels. The auxiliary permutation is the inverse Foata image of the value-complemented Foata word.",
+      "reviewer": "site-review-0LfgwwdDcDxMLPo7gD_jucFZSFahceogkupiEq0eHzM",
+      "scope": "The pointwise equation of row 8 with its specified potential and constant zero. Rows 3, 4, 7 and 9 address their own ordered actions and potentials.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, Table 4 row 8 and caption, p. 36."
+    },
+    "dependencies": "Paper Definitions 2.4 and 2.7–2.11, equation (1) and Table 4. The frozen target uses Mathlib only. Its independent proof adapter imports the fixed TrureTuring theorem and verifies the Foata word correspondence.",
+    "domains": "Natural size parameter shifted by one, permutations of Fin (n+1), integer indicators and differences.",
+    "nonvacuity": "Foata is a bijection at every positive size. The complemented word has a unique inverse image, and the independently compiled adapter proves the word premise is equivalent to that choice.",
+    "preparer": "site-publication-a2fcb700cefaa5578806d4f7b723e142bdad7b77",
+    "reviewer": "site-review-0LfgwwdDcDxMLPo7gD_jucFZSFahceogkupiEq0eHzM",
+    "source_sha256": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e",
+    "target_digest": "a00a00cf0c6d3296bc5af6b43c2f7f3c65d5c3a6acceae03a6789e9d3b39389a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "arXiv:2610.40882v1, §7, Table 4, row 8, p. 36. Definitions 2.4 and 2.7–2.11, pp. 4–7.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposed the specified telescoping function in Table 4, row 8. The TrureTuring team proved the pointwise equation for every positive size at 0f32282effa807a75103fd2a4049cebab2bf2f71, in D5.S3.Combinatorics.FundamentalBijection.MaoFoaticTableFour.table4_row8.",
+    "revision": "a2fcb700cefaa5578806d4f7b723e142bdad7b77",
+    "sha256": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e"
+  },
+  "source_digest": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e",
+  "sources": {
+    "README.md": {
+      "sha256": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.GroupTheory.Perm.Cycle.Concrete\n\n/-- A label is a cycle maximum if every label in its cycle is at most it. -/\ndef MaoRow8.IsCycleMax {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (x : Fin (n + 1)) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    Decidable (MaoRow8.IsCycleMax p x) := by\n  unfold MaoRow8.IsCycleMax\n  infer_instance\n\n/-- Read the cycle starting at x, including the singleton cycle when x is fixed. -/\ndef MaoRow8.cycleWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    List (Fin (n + 1)) :=\n  if p x = x then [x] else p.toList x\n\n/-- Foata's word, with each cycle starting at its maximum and the maxima increasing. -/\ndef MaoRow8.foataWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  ((Finset.univ.filter (MaoRow8.IsCycleMax p)).sort (· ≤ ·)).flatMap (MaoRow8.cycleWord p)\n\n/-- Rotation reverses positions and complements values. -/\ndef MaoRow8.rotate {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin (n + 1)) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm\n\n/-- Integer-valued fixed-point indicator. -/\ndef MaoRow8.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- Integer-valued indicator that the permutation has exactly one cycle. -/\ndef MaoRow8.oneCycle {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : ℤ :=\n  letI : DecidableRel (Equiv.Perm.SameCycle.setoid p).r :=\n    inferInstanceAs (DecidableRel p.SameCycle)\n  if Fintype.card (Quotient (Equiv.Perm.SameCycle.setoid p)) = 1 then 1 else 0\n\n/-- The proposed telescoping function in Table 4, row 8. -/\ndef MaoRow8.potential {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : ℤ :=\n  -MaoRow8.fix p (Fin.last n) - MaoRow8.oneCycle p\n\n/-- Mao's Table 4, row 8. The word condition describes u = F⁻¹(C(F(p))). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Equiv.Perm (Fin (n + 1))),\n    MaoRow8.foataWord u = (MaoRow8.foataWord p).map Fin.rev →\n      MaoRow8.fix p 0 - MaoRow8.fix p (Fin.last n) =\n        MaoRow8.potential p - MaoRow8.potential (MaoRow8.rotate u)\n",
+    "state": "preparing",
+    "target_digest": "a00a00cf0c6d3296bc5af6b43c2f7f3c65d5c3a6acceae03a6789e9d3b39389a"
+  },
+  "target_id": "proposition"
+}

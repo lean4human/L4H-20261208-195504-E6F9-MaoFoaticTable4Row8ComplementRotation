@@ -24,6 +24,30 @@
           "value": "指定函数将首末位置的固定点指示函数之差写成逐点伸缩差。沿补置后旋转作用的每条轨道求和可得平均值为零。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one is included. The unique singleton is counted, both endpoint indicators equal one, and rotation and complement fix its word.",
+        "correspondence": {
+          "conclusion": "The first-fixed indicator minus the last-fixed indicator equals the difference of the specified signed potential at the input and at its complement–rotation image.",
+          "correspondence": "Fin (n+1) represents positive paper size N=n+1. Sorted starting maxima and their cycle words implement F. Mapping Fin.rev implements C. Fin.revPerm on each side of the recovered permutation implements Q². Quotient cardinality counts every cycle.",
+          "definitions": "Definitions 2.4 and 2.7–2.11 define canonical cycle decomposition with singletons, statistics, indicators, the Foata bijection and the ordered Foatic maps.",
+          "hypotheses": "Choose any positive size and a permutation on that many labels. The auxiliary permutation is the inverse Foata image of the value-complemented Foata word.",
+          "reviewer": "site-review-0LfgwwdDcDxMLPo7gD_jucFZSFahceogkupiEq0eHzM",
+          "scope": "The pointwise equation of row 8 with its specified potential and constant zero. Rows 3, 4, 7 and 9 address their own ordered actions and potentials.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, Table 4 row 8 and caption, p. 36."
+        },
+        "dependencies": "Paper Definitions 2.4 and 2.7–2.11, equation (1) and Table 4. The frozen target uses Mathlib only. Its independent proof adapter imports the fixed TrureTuring theorem and verifies the Foata word correspondence.",
+        "domains": "Natural size parameter shifted by one, permutations of Fin (n+1), integer indicators and differences.",
+        "evidence": {
+          "audit_sha256": "45b88e188bf7969aa9cf0256f135768d1f07d388cb3ac236b8fe5e5318429554",
+          "owner_pull_request": 1,
+          "proposal_sha256": "826c12cf23966ae440148d1db64637a9b9eb01c7a07d6f94c3d4690625485217"
+        },
+        "nonvacuity": "Foata is a bijection at every positive size. The complemented word has a unique inverse image, and the independently compiled adapter proves the word premise is equivalent to that choice.",
+        "preparer": "site-publication-a2fcb700cefaa5578806d4f7b723e142bdad7b77",
+        "reviewer": "site-review-0LfgwwdDcDxMLPo7gD_jucFZSFahceogkupiEq0eHzM",
+        "source_sha256": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e",
+        "target_digest": "a00a00cf0c6d3296bc5af6b43c2f7f3c65d5c3a6acceae03a6789e9d3b39389a"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "a2fcb700cefaa5578806d4f7b723e142bdad7b77",
         "sha256": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a00a00cf0c6d3296bc5af6b43c2f7f3c65d5c3a6acceae03a6789e9d3b39389a"
     }
   }
