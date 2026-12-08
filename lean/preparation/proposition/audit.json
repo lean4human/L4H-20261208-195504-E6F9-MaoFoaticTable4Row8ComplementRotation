@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean case n=0 is the paper’s unique permutation of size one.",
+      "clause": "positive-permutation-domain",
+      "conclusion": "The final equality is required pointwise for every input permutation.",
+      "definitions": "The Lean labels 0,…,n correspond to paper labels 1,…,N by adding one, where N=n+1.",
+      "dependencies": "Paper Definitions 2.2–2.4 and 2.9. Lean uses Equiv.Perm and Fin.",
+      "hypotheses": "Both permutations are bijections on the same finite set. The word equality determines the auxiliary permutation.",
+      "nonvacuity": "The identity permutation exists at every size, and the inverse Foata image exists for every complemented word.",
+      "quantifiers": "All paper sizes N≥1 and all permutations of that size are quantified.",
+      "scope_and_credit": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7 Table 4 row 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the Foata word consists of the sole label and J fixes it.",
+      "clause": "foata-word-complement-and-rotation",
+      "conclusion": "Fin.rev realizes J(i)=N+1−i in the paper’s labeling. The target rotates u by conjugation with J, so the action is Q² ∘ F⁻¹ ∘ C ∘ F.",
+      "definitions": "IsCycleMax selects the maximum of each SameCycle class. cycleWord follows the permutation from that maximum and explicitly includes fixed points. foataWord sorts maxima increasingly and concatenates their cycles.",
+      "dependencies": "Paper Definitions 2.4 and 2.9–2.11. Lean uses SameCycle, Perm.toList, Finset.sort and Fin.revPerm.",
+      "hypotheses": "The premise specifies u via the entrywise value complement of the one-line Foata image.",
+      "nonvacuity": "By Definition 2.9, splitting the complemented word before each left-to-right maximum yields its unique inverse Foata image. The independently compiled adapter verifies the equivalence of the word condition and that inverse image.",
+      "quantifiers": "For every size and input permutation there is a unique u satisfying the word equality.",
+      "scope_and_credit": "Mao’s row 8 uses C–Q² in the order defined in Definition 2.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one both indicators are one, so the potential is −2.",
+      "clause": "specified-signed-potential",
+      "conclusion": "The potential is the negative of the last-fixed indicator minus the one-cycle indicator.",
+      "definitions": "MaoRow8.fix returns an integer indicator of p(i)=i. MaoRow8.oneCycle compares the cardinality of the SameCycle quotient with one. Every fixed point forms its own quotient class.",
+      "dependencies": "Paper Definitions 2.4, 2.7 and 2.8. Lean uses integer arithmetic and a finite quotient by SameCycle.",
+      "hypotheses": "The only input is a permutation of Fin (n+1).",
+      "nonvacuity": "For the identity on a set of size at least two, the total cycle count equals its size and the one-cycle indicator is zero.",
+      "quantifiers": "The same function is defined for every permutation at every positive size.",
+      "scope_and_credit": "Mao proposed the signed potential in the fourth column of Table 4 row 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When N=1 the two endpoint indicators coincide and the action fixes the only permutation, yielding 0=0.",
+      "clause": "pointwise-telescoping",
+      "conclusion": "The first-fixed minus last-fixed integer equals the original potential minus its value at the image. The caption’s additive constant is zero for row 8.",
+      "definitions": "Lean positions 0 and Fin.last n translate to paper positions 1 and N. Rotation is applied after recovering u.",
+      "dependencies": "Paper equation (1) and the Table 4 caption and row 8. The TrureTuring theorem table4_row8 at 0f32282effa807a75103fd2a4049cebab2bf2f71 proves this signed equality.",
+      "hypotheses": "The complemented word selects u uniquely for each input p.",
+      "nonvacuity": "The action exists at every size. For example, on S₃ the permutation 132 has endpoint indicators 1 and 0, so the asserted pointwise difference can be nonzero.",
+      "quantifiers": "The identity is a clause for each positive size and each permutation independently.",
+      "scope_and_credit": "Peter Mao’s 2026 v1 proposes the equation and reports exact checks at sizes 4–7. The TrureTuring team supplies the later full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "826c12cf23966ae440148d1db64637a9b9eb01c7a07d6f94c3d4690625485217",
+  "repository": "lean4human/L4H-20261208-195504-E6F9-MaoFoaticTable4Row8ComplementRotation",
+  "reviewer_operation": "site-review-0LfgwwdDcDxMLPo7gD_jucFZSFahceogkupiEq0eHzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for every condition and symbol of the row 8 equation in Table 4 and its caption. They tie the positive degree and permutations, the Foata and complement–rotation operations, the given potential including singleton cycles and the zero-offset signed identity to the frozen statement and Lean. The exact checks at sizes 4–7 are evidence reported by Mao, and the target covers every positive size.",
+  "source_digest": "68b8055fdb8c23d3aa2cfed4b202e3aa91704bfdb209664fced0ac5b69bc783e",
+  "target_id": "proposition"
+}
